@@ -1,0 +1,204 @@
+@import "tailwindcss";
+
+/*
+ * V Exclusive Goa design tokens.
+ * Every colour, shadow, and font used by the site is defined here.
+ * See docs/DESIGN_SYSTEM.md for what each token is used for and
+ * docs/DESIGN_CHANGELOG.md for previous values when rolling back.
+ */
+
+@theme inline {
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-fraunces), Georgia, "Times New Roman", serif;
+}
+
+@theme {
+  /* Surfaces */
+  --color-ivory: #fbf6ec;
+  --color-surface: #f6efe0;
+  --color-paper: #fffdf8;
+  --color-mint: #e7f3e4;
+  --color-ice: #dceeea;
+  --color-line: #e7dfcc;
+
+  /* Text */
+  --color-ink: #1f2a24;
+  --color-muted: #6b675b;
+
+  /* Brand: ocean teal */
+  --color-deep-navy: #0b5e5d;
+  --color-navy: #0e7c7b;
+  --color-accent: #0e7c7b;
+  --color-sky: #2bbbb0;
+
+  /* Brand: tropical greens */
+  --color-sage: #5c7a5e;
+  --color-sage-soft: #e7ede1;
+  --color-forest: #187544;
+
+  /* Brand: sun (from the logo) */
+  --color-sun: #f5c518;
+  --color-sun-soft: #fdf3c4;
+
+  /* Dark surfaces (footer, contact band) */
+  --color-night: #0c2a28;
+  --color-night-soft: #9fb8b4;
+
+  --shadow-card: 0 10px 30px rgb(31 42 36 / 0.06);
+  --shadow-card-hover: 0 18px 40px rgb(14 124 123 / 0.12);
+  --shadow-float: 0 24px 60px rgb(12 42 40 / 0.18);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+}
+
+body {
+  background: var(--color-ivory);
+  color: var(--color-ink);
+  font-family: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+}
+
+h1,
+h2 {
+  font-family: var(--font-fraunces), Georgia, "Times New Roman", serif;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--color-navy);
+  color: #fffdf8;
+}
+
+.btn-primary {
+  background-image: linear-gradient(110deg, #16201d 0%, #0e7c7b 55%, #2bbbb0 100%);
+  color: #ffffff;
+  transition:
+    filter 200ms ease,
+    box-shadow 200ms ease,
+    transform 200ms ease;
+}
+
+.btn-primary:hover {
+  filter: brightness(1.12);
+  box-shadow: 0 8px 20px rgb(14 124 123 / 0.22);
+  transform: translateY(-1px);
+}
+
+.text-gradient-blue {
+  color: var(--color-accent);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+@supports ((background-clip: text) or (-webkit-background-clip: text)) {
+  .text-gradient-blue {
+    background-image: linear-gradient(100deg, #0b5e5d 0%, #0e7c7b 65%, #2bbbb0 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+}
+
+.accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 280ms ease;
+}
+
+.accordion-panel[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+
+.chevron {
+  transition: transform 200ms ease;
+}
+
+[aria-expanded="true"] .chevron {
+  transform: rotate(180deg);
+}
+
+.scroll-target:focus {
+  outline: none;
+}
+
+.media-zoom {
+  transition: transform 500ms ease;
+}
+
+.group:hover .media-zoom {
+  transform: scale(1.03);
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.site-footer {
+  container-type: inline-size;
+  background:
+    radial-gradient(80% 70% at 100% 0%, rgb(43 187 176 / 0.18) 0%, rgb(43 187 176 / 0) 60%),
+    linear-gradient(165deg, #0f3431 0%, #0c2a28 55%, #081f1d 100%);
+}
+
+.site-footer :focus-visible {
+  outline-color: #2bbbb0;
+}
+
+.footer-wordmark {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 0;
+  width: 100%;
+  margin: 0;
+  transform: translateY(40%);
+  font-size: clamp(2.15rem, 15vw, 22rem);
+  font-size: clamp(2.15rem, 15cqi, 22rem);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 0.78;
+  text-align: center;
+  white-space: nowrap;
+  color: rgb(248 250 252 / 0.05);
+  pointer-events: none;
+  user-select: none;
+}
+
+.footer-link,
+.footer-cta {
+  transition: color 180ms ease, background-color 180ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .accordion-panel,
+  .chevron,
+  .media-zoom,
+  .group:hover .media-zoom,
+  .footer-link,
+  .footer-cta,
+  .btn-primary {
+    transition: none;
+  }
+
+  .media-zoom,
+  .group:hover .media-zoom,
+  .btn-primary:hover {
+    transform: none;
+  }
+}
