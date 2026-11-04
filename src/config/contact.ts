@@ -6,9 +6,9 @@
 export const contact = {
   businessName: "V Exclusive Goa",
   location: "Goa, India",
-  phone: "+919691035055",
+  phone: "+919158306507",
   email: null,
-  whatsapp: "+919691035055",
+  whatsapp: "+919158306507",
 } as const;
 
 export type ContactDetails = typeof contact;
