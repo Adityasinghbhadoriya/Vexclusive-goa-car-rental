@@ -36,7 +36,7 @@ export function DestinationsSection() {
               <div className="absolute inset-0 -z-10">
                 <SiteImage
                   src={destination.imageSrc}
-                  alt={destination.name}
+                  alt={destination.imageAlt}
                   className="h-full w-full"
                   surface={false}
                   sizes="(min-width: 1024px) 370px, (min-width: 640px) 50vw, 85vw"

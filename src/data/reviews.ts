@@ -21,7 +21,7 @@ export const customerReviews = [
   {
     id: "c2",
     name: "Rohan Kapoor",
-    detail: "Delhi · Range Rover Defender",
+    detail: "Delhi · Land Rover Defender",
     rating: 5,
     text: "Booked on WhatsApp in ten minutes. The quote was exactly what we paid, with no extra charges at return. Genuinely hassle-free.",
   },

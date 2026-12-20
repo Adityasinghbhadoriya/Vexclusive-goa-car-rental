@@ -1,7 +1,11 @@
 "use client";
 
 import { useState, type KeyboardEvent } from "react";
-import { vehicleCategories, vehicles } from "@/data/vehicles";
+import {
+  vehicleCategories,
+  vehicleMatchesCategory,
+  vehicles,
+} from "@/data/vehicles";
 import { VehicleCard } from "@/components/fleet/vehicle-card";
 import { cn } from "@/lib/cn";
 
@@ -18,7 +22,7 @@ export function FleetCatalog() {
   const visible =
     category === "All"
       ? vehicles
-      : vehicles.filter((vehicle) => vehicle.category === category);
+      : vehicles.filter((vehicle) => vehicleMatchesCategory(vehicle, category));
   const status =
     category === "All"
       ? `Showing all ${visible.length} cars`

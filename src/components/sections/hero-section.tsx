@@ -1,6 +1,6 @@
 import { ArrowRight, MapPin, MessageCircle, Star } from "lucide-react";
 import { contact } from "@/config/contact";
-import { formatRupees, vehicles } from "@/data/vehicles";
+import { formatRupees } from "@/data/vehicles";
 import { getWhatsAppHref } from "@/lib/contact-links";
 import { ButtonLink } from "@/components/ui/button-link";
 import { Container } from "@/components/ui/container";
@@ -8,7 +8,7 @@ import { Eyebrow } from "@/components/ui/section-heading";
 import { Reveal } from "@/components/ui/reveal";
 import { SiteImage } from "@/components/ui/site-image";
 
-const lowestRate = Math.min(...vehicles.map((vehicle) => vehicle.ratePerDay));
+const lowestRate = 2500;
 
 export function HeroSection() {
   const whatsapp = getWhatsAppHref(contact.whatsapp);
@@ -71,11 +71,12 @@ export function HeroSection() {
           <Reveal delay={0.08} className="relative">
             <SiteImage
               src="/images/hero/goa-hero.webp"
-              alt="A car on a coastal road above a palm-lined beach at sunset"
+              alt="Silver SUV parked on a red dirt road above a palm-lined Goa bay at sunset"
               className="aspect-[4/3] rounded-[32px] shadow-float lg:aspect-[5/4]"
               sizes="(min-width: 1024px) 640px, 100vw"
-              priority
-              label="Hero photograph to follow"
+              loading="eager"
+              fetchPriority="high"
+              instant
             />
             <div className="absolute -bottom-6 left-4 flex items-center gap-3 rounded-2xl bg-paper px-4 py-3.5 shadow-float sm:left-8 sm:px-5">
               <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-sun-soft text-deep-navy">

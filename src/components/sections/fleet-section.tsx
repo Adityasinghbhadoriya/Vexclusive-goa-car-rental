@@ -1,5 +1,5 @@
 import { ArrowRight } from "lucide-react";
-import { featuredVehicles, vehicles } from "@/data/vehicles";
+import { featuredVehicles } from "@/data/vehicles";
 import { VehicleCard } from "@/components/fleet/vehicle-card";
 import { ButtonLink } from "@/components/ui/button-link";
 import { Reveal } from "@/components/ui/reveal";
@@ -18,7 +18,7 @@ export function FleetSection() {
           action={
             <div className="hidden sm:block">
               <ButtonLink href="/fleet" variant="secondary">
-                View all {vehicles.length} cars
+                View all 8 cars
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </ButtonLink>
             </div>

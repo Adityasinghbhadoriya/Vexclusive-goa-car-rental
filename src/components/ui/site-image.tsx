@@ -15,9 +15,17 @@ type SiteImageProps = {
   alt: string;
   className?: string;
   sizes?: string;
-  priority?: boolean;
+  /** Forwarded to the <img>. Leave unset to keep next/image's lazy default. */
+  loading?: "eager" | "lazy";
+  /** Forwarded to the <img>. Use "high" for the page's main above-the-fold image. */
+  fetchPriority?: "high" | "low" | "auto";
+  /**
+   * Shows the photo at full opacity from the first server-rendered paint,
+   * instead of waiting for hydration and the load event. Use only for the
+   * main above-the-fold image. Error handling and the fallback still apply.
+   */
+  instant?: boolean;
   icon?: keyof typeof icons;
-  label?: string;
   fit?: "cover" | "contain";
   surface?: boolean;
   imageClassName?: string;
@@ -30,9 +38,10 @@ export function SiteImage({
   alt,
   className,
   sizes = "100vw",
-  priority = false,
+  loading,
+  fetchPriority,
+  instant = false,
   icon = "car",
-  label = "Photograph to follow",
   fit = "cover",
   surface = true,
   imageClassName,
@@ -43,34 +52,42 @@ export function SiteImage({
   );
   const Icon = icons[icon];
 
+  // The <img> always carries its real alt text, so it is present in the server
+  // HTML. The backdrop below is purely visual. It is hidden from assistive
+  // technology while the photo exists, and only described if the photo fails.
+  const photoAvailable = Boolean(src) && status !== "missing";
+  const backdropProps = photoAvailable
+    ? ({ "aria-hidden": true } as const)
+    : ({ role: "img", "aria-label": alt } as const);
+
   return (
     <div className={cn("relative overflow-hidden", surface && "bg-surface", className)}>
       {status === "ready" ? null : fallback ? (
-        <div className="absolute inset-0" role="img" aria-label={alt}>
+        <div className="absolute inset-0" {...backdropProps}>
           {fallback}
         </div>
       ) : (
         <div
-          className="absolute inset-0 flex flex-col items-center justify-center gap-3 px-6 text-center text-muted"
-          role="img"
-          aria-label={alt}
+          className="absolute inset-0 flex items-center justify-center text-muted"
+          {...backdropProps}
         >
           <Icon className="h-8 w-8" strokeWidth={1.25} aria-hidden="true" />
-          <span className="text-xs tracking-[0.14em] uppercase">{label}</span>
         </div>
       )}
-      {src && status !== "missing" ? (
+      {photoAvailable && src ? (
         <Image
           src={src}
-          alt={status === "ready" ? alt : ""}
+          alt={alt}
           fill
           sizes={sizes}
-          priority={priority}
-          aria-hidden={status !== "ready"}
+          loading={loading}
+          fetchPriority={fetchPriority}
           className={cn(
             fit === "cover" ? "object-cover" : "object-contain",
             imageClassName,
-            status === "ready" ? "media-zoom opacity-100" : "pointer-events-none opacity-0",
+            instant || status === "ready"
+              ? "media-zoom opacity-100"
+              : "pointer-events-none opacity-0",
           )}
           onLoad={() => setStatus("ready")}
           onError={() => setStatus("missing")}

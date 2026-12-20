@@ -18,7 +18,7 @@ export function ServicesSection() {
           />
           <SiteImage
             src="/images/destinations/goa-coast.webp"
-            alt="Palm trees along the Goa coastline"
+            alt="Quiet road lined with palm trees, with a scooter rider in the distance"
             icon="palm"
             className="mt-10 hidden aspect-[3/2] rounded-[28px] lg:block"
             sizes="(min-width: 1024px) 480px, 100vw"
